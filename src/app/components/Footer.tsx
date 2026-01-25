@@ -34,7 +34,7 @@ export default function Footer({ onNavigate, isCaseStudy = false, isHomepage = t
   };
 
   // Determine projects label based on page context
-  const projectsLabel = isCaseStudy ? 'All Projects' : 'Projects';
+  const projectsLabel = isCaseStudy ? 'all projects' : 'Projects';
 
   return (
     <footer className="w-full bg-black text-white px-6 md:px-12 py-12 md:py-16 mt-24">
