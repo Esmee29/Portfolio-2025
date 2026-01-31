@@ -2,33 +2,38 @@ export interface Project {
   id: number;
   title: string;
   subtitle: string;
-  imageUrl: string;
-  caseStudyLink: string; // This will appear in the URL as /caseStudyLink
+  imageUrl: string;      // Project card image (optimised, smaller)
+  heroImageUrl: string;  // Case study hero image (large, high-res)
+  caseStudyLink: string;
 }
 
-// Editable project data - customize each project here
-// Images should be placed in /public/images/ and referenced as "/images/filename.jpg"
-// caseStudyLink will appear in the browser URL (e.g., "supersonic" becomes /supersonic)
+// Images live in /public/images/
+// Card images are optimised for grids
+// Hero images are full-resolution for case studies
+
 export const projects: Project[] = [
   {
     id: 1,
     title: "Supersonic",
     subtitle: "Mobile ticketing & events app",
-    imageUrl: "/images/Supersonic.jpg",
-    caseStudyLink: "supersonic" // URL: /supersonic
+    imageUrl: "/images/Supersonic.png",
+    heroImageUrl: "/images/Supersonic.png",
+    caseStudyLink: "supersonic",
   },
   {
     id: 2,
     title: "Parenting Pod",
     subtitle: "Podcast & meditation app for parents",
     imageUrl: "/images/Parenting-Pod.png",
-    caseStudyLink: "parenting-pod" // URL: /parenting-pod
+    heroImageUrl: "/images/Parenting-Pod.png",
+    caseStudyLink: "parenting-pod",
   },
   {
     id: 3,
     title: "Arc & Ash",
     subtitle: "Premium furniture e-commerce website",
     imageUrl: "/images/Arc-&-Ash.png",
-    caseStudyLink: "arc-and-ash" // URL: /arc-and-ash
-  }
+    heroImageUrl: "/images/Arc-&-Ash.png",
+    caseStudyLink: "arc-and-ash",
+  },
 ];

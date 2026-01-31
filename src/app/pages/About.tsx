@@ -37,7 +37,7 @@ export default function About({ onNavigate }: AboutProps) {
       </main>
       
       {/* Footer */}
-      <Footer onNavigate={onNavigate} />
+      <Footer onNavigate={onNavigate} isCaseStudy={false} isHomepage={false} />
     </div>
   );
 }

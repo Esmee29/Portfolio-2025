@@ -14,7 +14,7 @@ export default function Navigation({ isHomepage = true, isCaseStudy = false, onN
 
   // Add Projects link when not on homepage
   if (!isHomepage) {
-    const projectsLabel = isCaseStudy ? 'All Projects' : 'projects';
+    const projectsLabel = isCaseStudy ? 'all projects' : 'projects';
     navLinks.push({ label: projectsLabel, href: 'projects' });
   }
 

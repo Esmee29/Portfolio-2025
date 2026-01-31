@@ -45,11 +45,11 @@ export default function Footer({ onNavigate, isCaseStudy = false, isHomepage = t
               Get in Touch
             </h3>
             <a 
-              href="mailto:email@example.com"
-              className="font-['Inter:Light',sans-serif] font-light text-[16px] md:text-[18px] hover:text-[#ec4926] transition-colors underline"
-            >
-              email@example.com
-            </a>
+                  href="mailto:esmeefulcherdesign@gmail.com?subject=Portfolio%20Enquiry%20%E2%80%94%20Esmee"
+                  className="text-[18px] md:text-[20px] text-[#ec4926] hover:underline transition-all"
+                >
+                  esmeefulcherdesign@gmail.com
+                </a>
           </div>
           
           <div className="flex flex-col gap-3">
@@ -79,8 +79,9 @@ export default function Footer({ onNavigate, isCaseStudy = false, isHomepage = t
         
         <div className="mt-12 pt-8 border-t border-gray-700">
           <p className="font-['Inter:Light',sans-serif] font-light text-[14px] text-gray-400">
-            © 2026 All rights reserved
-          </p>
+  © 2026 Esmee Fulcher. All rights reserved.
+</p>
+
         </div>
       </div>
     </footer>

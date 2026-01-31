@@ -9,6 +9,7 @@ import ParentingPod from './pages/ParentingPod';
 import ArcAndAsh from './pages/ArcAndAsh';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import ImageSettings from './pages/ImageSettings';
 
 export default function App() {
   // Initialize page from URL path
@@ -62,6 +63,11 @@ export default function App() {
     return <Contact onNavigate={handleNavigate} />;
   }
 
+  // Show Image Settings page
+  if (currentPage === 'image-settings') {
+    return <ImageSettings onNavigate={handleNavigate} />;
+  }
+
   // Show homepage
   return (
     <div className="min-h-screen bg-[#fff6f2] flex flex-col">
@@ -91,7 +97,7 @@ export default function App() {
       </main>
       
       {/* Footer */}
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} isCaseStudy={false} isHomepage={true} />
     </div>
   );
 }

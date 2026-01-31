@@ -1,10 +1,8 @@
 import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
-import CaseStudyHero from '@/app/components/casestudy/CaseStudyHero';
+import CaseStudyImage from '@/app/components/casestudy/CaseStudyImage';
 import TextSection from '@/app/components/casestudy/TextSection';
 import ProjectMeta from '@/app/components/casestudy/ProjectMeta';
-import MixedImages from '@/app/components/casestudy/MixedImages';
-import LandscapeImages from '@/app/components/casestudy/LandscapeImages';
 
 interface ArcAndAshProps {
   onNavigate: (page: string) => void;
@@ -19,10 +17,11 @@ export default function ArcAndAsh({ onNavigate }: ArcAndAshProps) {
       {/* Arc & Ash Content */}
       <main className="flex-1 w-full overflow-x-hidden">
         {/* Hero Image */}
-        <CaseStudyHero
+        <CaseStudyImage
+          variant="hero"
           title="Arc & Ash"
           subtitle="Premium furniture e-commerce website"
-          imageUrl="/images/Arc-&-Ash.png"
+          images={[{ url: '/images/Arc-&-Ash.png', alt: 'Arc & Ash website hero' }]}
         />
         
         {/* Project Meta */}
@@ -62,12 +61,24 @@ export default function ArcAndAsh({ onNavigate }: ArcAndAshProps) {
         </TextSection>
         
         {/* Desktop and Mobile Views */}
-        <MixedImages
+        <CaseStudyImage
+          variant="landscape-single"
           images={[
-            { url: '/images/Home-Hero.png', alt: 'Desktop homepage experience', orientation: 'landscape' },
-            { url: '/images/Mobile-Hero.png', alt: 'Mobile homepage experience', orientation: 'portrait' }
+            { url: '/images/Home-Hero.png', alt: 'Desktop homepage experience' }
           ]}
         />
+        
+        <CaseStudyImage
+  variant="portrait-single"
+  images={[
+    {
+      url: '/images/Mobile-Hero.png',
+      alt: 'Mobile homepage',
+      orientation: 'portrait-snapshot',
+    },
+  ]}
+/>
+
         
         {/* Browsing & Discovery */}
         <TextSection heading="Browsing & Discovery">
@@ -77,12 +88,18 @@ export default function ArcAndAsh({ onNavigate }: ArcAndAshProps) {
         </TextSection>
         
         {/* Two Landscape Images */}
-        <LandscapeImages
+        <CaseStudyImage
+          variant="landscape-single"
           images={[
-            { url: '/images/Browse-By.png', alt: 'Browsing experience 1' },
+            { url: '/images/Browse-By.png', alt: 'Browsing experience 1' }
+          ]}
+        />
+        
+        <CaseStudyImage
+          variant="landscape-single"
+          images={[
             { url: '/images/Product-Collection.png', alt: 'Browsing experience 2' }
           ]}
-          columns={1}
         />
         
         {/* Product Detail Experience */}
@@ -93,13 +110,25 @@ export default function ArcAndAsh({ onNavigate }: ArcAndAshProps) {
         </TextSection>
         
         {/* Three Landscape Images */}
-        <LandscapeImages
+        <CaseStudyImage
+          variant="landscape-single"
           images={[
-            { url: '/images/Featured-Product.png', alt: 'Product detail 1' },
-            { url: '/images/Product-Page.png', alt: 'Product detail 2' },
+            { url: '/images/Featured-Product.png', alt: 'Product detail 1' }
+          ]}
+        />
+        
+        <CaseStudyImage
+          variant="landscape-single"
+          images={[
+            { url: '/images/Product-Page.png', alt: 'Product detail 2' }
+          ]}
+        />
+        
+        <CaseStudyImage
+          variant="landscape-single"
+          images={[
             { url: '/images/Materials.png', alt: 'Product detail 3' }
           ]}
-          columns={3}
         />
         
         {/* Visual Identity & UI System */}

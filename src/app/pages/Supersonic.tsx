@@ -1,12 +1,9 @@
 import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
-import CaseStudyHero from '@/app/components/casestudy/CaseStudyHero';
+import CaseStudyImage from '@/app/components/casestudy/CaseStudyImage';
 import TextSection from '@/app/components/casestudy/TextSection';
 import ProjectMeta from '@/app/components/casestudy/ProjectMeta';
-import ProjectDetails from '@/app/components/casestudy/ProjectDetails';
-import ImageStack from '@/app/components/casestudy/ImageStack';
-import BeforeAfter from '@/app/components/casestudy/BeforeAfter';
-import FeaturesWithImages from '@/app/components/casestudy/FeaturesWithImages';
+import KeyFeatures from '@/app/components/casestudy/KeyFeatures';
 
 interface SupersonicProps {
   onNavigate: (page: string) => void;
@@ -15,18 +12,22 @@ interface SupersonicProps {
 export default function Supersonic({ onNavigate }: SupersonicProps) {
   return (
     <div className="min-h-screen bg-[#fff6f2] flex flex-col overflow-x-hidden">
-      {/* Navigation */}
       <Navigation isHomepage={false} isCaseStudy={true} onNavigate={onNavigate} />
-      
-      {/* Supersonic Content */}
+
       <main className="flex-1 w-full overflow-x-hidden">
-        {/* Hero Image */}
-        <CaseStudyHero
+        {/* Hero */}
+        <CaseStudyImage
+          variant="hero"
           title="Supersonic"
           subtitle="Mobile ticketing & events app"
-          imageUrl="/images/Supersonic.jpg"
+          images={[
+            {
+              url: '/images/Supersonic.jpg',
+              alt: 'Supersonic mobile app hero',
+            },
+          ]}
         />
-        
+
         {/* Project Meta */}
         <ProjectMeta
           role="Product & UX Designer"
@@ -34,108 +35,155 @@ export default function Supersonic({ onNavigate }: SupersonicProps) {
           projectType="Concept"
           focusAreas={['Discovery', 'Accessibility', 'WCAG', 'Brand Experience']}
         />
-        
-        {/* Project Overview */}
+
+        {/* Overview */}
         <TextSection heading="Project Overview">
-          <p>Supersonic is a conceptual mobile app designed to help music fans discover live events and secure tickets before they miss out. The app combines personalised recommendations, real-time ticket alerts, and exclusive ticket draws to make attending live music more timely, accessible, and exciting.</p>
+          <p>
+            Supersonic is a conceptual mobile app designed to help music fans
+            discover live events and secure tickets before they miss out. The
+            app combines personalised recommendations, real-time ticket alerts,
+            and exclusive ticket draws to make attending live music more timely,
+            accessible, and exciting.
+          </p>
         </TextSection>
-        
-        {/* Project Background */}
+
+        {/* Background */}
         <TextSection heading="Background">
           <p>The project was inspired by the hip-hop lyric:</p>
-          <p><em>"Cause this jam is just movin' the crowd<br />is steady groovin' to a supersonic pace."</em></p>
-          <p>The ideas of <strong>crowd</strong>, <strong>movement</strong>, and <strong>supersonic pace</strong> informed a fast, music-led experience that mirrors the energy and momentum of live events. Supersonic explores how speed, anticipation, and discovery can be translated into a digital product.</p>
+          <p>
+            <em>
+              "Cause this jam is just movin' the crowd
+              <br />
+              is steady groovin' to a supersonic pace."
+            </em>
+          </p>
+          <p>
+            The ideas of <strong>crowd</strong>, <strong>movement</strong>, and{' '}
+            <strong>supersonic pace</strong> informed a fast, music-led
+            experience that mirrors the energy and momentum of live events.
+          </p>
         </TextSection>
-        
+
         {/* Problem & Solution */}
         <TextSection heading="Problem & Solution">
-          <h4 className="font-['Inter:Bold',sans-serif] font-bold text-[18px] md:text-[20px] text-black mb-3">Problem</h4>
-          <p className="mb-8">Music fans often miss out on concerts due to late ticket notifications, fragmented discovery tools, and complex ticketing journeys. Events are frequently discovered after tickets have sold out or prices have increased, creating frustration and limiting access to experiences users care about.</p>
-          
-          <h4 className="font-['Inter:Bold',sans-serif] font-bold text-[18px] md:text-[20px] text-black mb-3">Solution</h4>
-          <p>Supersonic streamlines the journey from discovery to attendance. Users can follow artists and genres, connect streaming platforms for personalised recommendations, and receive real-time alerts for ticket releases and limited drops — reducing friction while maintaining the excitement of live music.</p>
+          <h4 className="font-bold mb-3">Problem</h4>
+          <p className="mb-8">
+            Music fans often miss out on concerts due to late ticket
+            notifications, fragmented discovery tools, and complex ticketing
+            journeys.
+          </p>
+
+          <h4 className="font-bold mb-3">Solution</h4>
+          <p>
+            Supersonic streamlines the journey from discovery to attendance.
+            Users can follow artists, receive real-time alerts, and access
+            tickets quickly — reducing friction while maintaining excitement.
+          </p>
         </TextSection>
-        
+
         {/* Core Experience */}
         <TextSection heading="Core Experience">
-          <p>Supersonic supports users through three key moments:</p>
-          <ul>
-            <li>Discovering live events they'll love</li>
-            <li>Staying informed about ticket availability</li>
-            <li>Accessing and managing tickets seamlessly</li>
-          </ul>
-          <p>The experience is designed to feel fast, responsive, and in sync with live music culture.</p>
+          <p>
+            Supersonic supports users through key moments of discovery and
+            action. The experience is designed to feel fast, responsive, and in
+            sync with live music culture.
+          </p>
         </TextSection>
-        
-        {/* Three Stacked Images */}
-        <ImageStack
+
+        <CaseStudyImage
+          variant="portrait-group"
           images={[
-            { url: '/images/Tonight.png', alt: 'Core experience screen 1' },
-            { url: '/images/Events.png', alt: 'Core experience screen 2' },
-            { url: '/images/Wallet.jpg', alt: 'Core experience screen 3' }
-          ]}
-        />
-        
-        {/* Design Evaluation & Iteration */}
-        <TextSection heading="Design Evaluation & Iteration">
-          <p>Early design explorations prioritised atmosphere, motion, and bold visual expression. A later evaluation highlighted accessibility and clarity issues — particularly around contrast, hierarchy, and legibility in low-light environments.</p>
-          <p>The design was iterated using a WCAG-informed approach, resulting in:</p>
-          <ul>
-            <li>Improved colour contrast across dark UI surfaces</li>
-            <li>Clearer typographic hierarchy for event and ticket details</li>
-            <li>More defined interaction states and calls to action</li>
-            <li>Reduced reliance on motion to communicate priority information</li>
-          </ul>
-          <p>These refinements improve usability while preserving the energy and character of the brand.</p>
-        </TextSection>
-        
-        {/* Before and After Images */}
-        <BeforeAfter
-          beforeImage="/images/old.png"
-          afterImage="/images/Home.jpg"
-          beforeLabel="Before — Early Concept"
-          afterLabel="After — Iterated Design"
-        />
-        
-        {/* Features with Images */}
-        <FeaturesWithImages
-          features={[
             {
-              title: 'Supersonic Boom Alerts',
-              description: 'Countdown notifications for ticket releases and high-demand drops.'
+              url: '/images/Tonight.png',
+              alt: 'Tonight screen',
             },
             {
-              title: 'Personalised Recommendations',
-              description: 'Event suggestions based on listening habits and followed artists.'
+              url: '/images/Wallet.png',
+              alt: 'Ticket Wallet',
+            },
+          ]}
+        />
+
+        {/* Design Evaluation & Iteration */}
+        <TextSection heading="Design Evaluation & Iteration">
+          <p>
+            Early designs prioritised atmosphere and motion. Evaluation revealed
+            accessibility and clarity issues — particularly around contrast and
+            hierarchy in low-light environments.
+          </p>
+          <p>
+            Iterations were guided by WCAG principles, improving contrast,
+            typographic hierarchy, and interaction clarity while preserving the
+            brand’s energy.
+          </p>
+        </TextSection>
+
+        <CaseStudyImage
+          variant="before-after"
+          images={[
+            {
+              url: '/images/old.png',
+              alt: 'Before design',
+              label: 'Before',
+            },
+            {
+              url: '/images/Home.jpg',
+              alt: 'After design',
+              label: 'After',
+            },
+          ]}
+        />
+
+        {/* Key Features */}
+        <KeyFeatures
+          features={[
+            {
+              title: 'Event Discovery',
+              description:
+                'A fast, personalised feed highlighting relevant live events.',
             },
             {
               title: 'Ticket Draws',
-              description: 'Timed draws and artist-led giveaways, currently being refined with a focus on clarity and accessibility.'
+              description:
+                'Timed draws and artist-led giveaways that add playfulness to the experience.',
             },
             {
-              title: 'Immersive Dark UI',
-              description: 'A nightlife-inspired interface influenced by live venues and stage lighting.'
-            }
-          ]}
-          images={[
-            { url: '/images/Draw.png', alt: 'Feature screen 1' },
-            { url: '/images/Ticket.png', alt: 'Feature screen 2' }
+              title: 'Digital Tickets & Wallet',
+              description:
+                'Stored tickets with QR codes for quick, contactless venue entry.',
+            },
           ]}
         />
-        
-        {/* Brand & Accessibility */}
-        <TextSection heading="Brand & Accessibility">
-          <p>Accessibility was treated as a core part of the brand experience rather than a compromise. By refining contrast, structure, and interaction clarity, Supersonic maintains a bold, music-led identity while becoming more inclusive and usable in real-world contexts such as venues, night-time use, and fast-paced environments.</p>
-        </TextSection>
-        
+
+        <CaseStudyImage
+          variant="portrait-group"
+          images={[
+            {
+              url: '/images/Events.png',
+              alt: 'Events feed',
+            },
+            {
+              url: '/images/Draw.png',
+              alt: 'Ticket draw feature',
+            },
+            {
+              url: '/images/Ticket.png',
+              alt: 'Digital ticket wallet',
+            },
+          ]}
+        />
+
         {/* Outcome */}
         <TextSection heading="Outcome">
-          <p>Supersonic brings together real-time alerts, personalised discovery, and seamless ticket access to reduce friction across the live event journey. Countdown-based Supersonic Boom Alerts support fast decision-making, while tailored recommendations help users find relevant events with minimal effort.</p>
-          <p>Ticket draws introduce moments of playfulness, and digital wallet tickets with QR codes streamline venue entry. Together, these features demonstrate a user-centred approach to designing high-energy, time-sensitive experiences that balance excitement with clarity and accessibility.</p>
+          <p>
+            Supersonic demonstrates how discovery, urgency, and accessibility
+            can coexist within a high-energy product. By combining real-time
+            alerts, playful interactions, and streamlined ticket access, the
+            app supports confident decision-making in fast-paced environments.
+          </p>
         </TextSection>
       </main>
-      
-      {/* Footer */}
+
       <Footer onNavigate={onNavigate} isCaseStudy={true} isHomepage={false} />
     </div>
   );

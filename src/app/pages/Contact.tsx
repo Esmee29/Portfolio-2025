@@ -34,11 +34,14 @@ export default function Contact({ onNavigate }: ContactProps) {
                   Email
                 </h3>
                 <a 
-                  href="mailto:esmee@email.com?subject=Portfolio%20Enquiry%20%E2%80%94%20Esmee"
-                  className="text-[18px] md:text-[20px] text-[#ec4926] hover:underline transition-all"
-                >
-                  esmee@email.com
-                </a>
+  href="mailto:esmeefulcherdesign@gmail.com?subject=Portfolio%20Enquiry%20%E2%80%94%20Esmee"
+  aria-label="Email Esmee Fulcher"
+  className="text-[18px] md:text-[20px] text-[#ec4926] hover:underline"
+>
+  esmeefulcherdesign@gmail.com
+</a>
+
+
               </div>
               
               {/* LinkedIn */}
@@ -47,12 +50,12 @@ export default function Contact({ onNavigate }: ContactProps) {
                   LinkedIn
                 </h3>
                 <a 
-                  href="https://linkedin.com/in/esmee"
+                  href="https://www.linkedin.com/in/esmee-fulcher-261b3321a/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[18px] md:text-[20px] text-[#ec4926] hover:underline transition-all"
                 >
-                  linkedin.com/in/esmee
+                  linkedin.com/in/esmee-fulcher
                 </a>
               </div>
             </div>
@@ -61,7 +64,7 @@ export default function Contact({ onNavigate }: ContactProps) {
       </main>
       
       {/* Footer */}
-      <Footer onNavigate={onNavigate} />
+      <Footer onNavigate={onNavigate} isCaseStudy={false} isHomepage={false} />
     </div>
   );
 }
