@@ -7,7 +7,7 @@ interface ImageSettingsProps {
 
 export default function ImageSettings({ onNavigate }: ImageSettingsProps) {
   return (
-    <div className="min-h-screen bg-[#fff6f2] flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-background flex flex-col overflow-x-hidden">
       {/* Navigation */}
       <Navigation isHomepage={false} isCaseStudy={false} onNavigate={onNavigate} />
       

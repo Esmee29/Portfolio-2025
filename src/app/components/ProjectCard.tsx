@@ -15,72 +15,87 @@ export default function ProjectCard({
   caseStudyLink,
   onNavigate,
 }: ProjectCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     onNavigate(caseStudyLink);
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Image */}
+    <div className="flex flex-col gap-3">
+      {/* Card */}
       <a
         href="#"
         onClick={handleClick}
         className="
-          relative block w-full overflow-hidden rounded-xl
-          bg-[#fdf7f4] border-4 border-[#ec4926] cursor-pointer
-        "
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+  group
+  block w-full 
+  bg-white 
+  border-[3.5px] border-[#2F4DA0]/60
+  rounded-2xl 
+  overflow-hidden 
+  shadow-sm
+  hover:shadow-xl
+  hover:border-[#2F4DA0]
+  transition-all duration-300
+"
       >
-        <img
-          src={imageUrl}
-          alt={title}
-          className="
-            block w-full h-auto
-            object-contain
-            select-none
-          "
-          loading="eager"
-          decoding="async"
-        />
-
-        {/* Desktop hover overlay */}
-        <div
-          className={`hidden lg:flex absolute inset-0 items-center justify-center
-            bg-black/40 transition-opacity ${
-              isHovered ? 'opacity-100' : 'opacity-0'
-            }`}
-        >
-          <span className="text-white text-[20px] underline">
-            View Case Study
-          </span>
+        {/* Image wrapper */}
+        <div className="p-2 overflow-hidden rounded-2xl">
+          <img
+            src={imageUrl}
+            alt={title}
+            className="
+              w-full h-auto
+              object-cover
+              rounded-xl
+              transition-transform duration-500
+              group-hover:scale-[1.02]
+            "
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </a>
 
       {/* Text */}
       <div className="flex flex-col gap-2">
-        <p className="text-[16px] md:text-[18px] text-gray-600">
-          {subtitle}
-        </p>
+  <p className="text-sm md:text-base text-text-secondary">
+    {subtitle}
+  </p>
 
-        <div className="flex items-center justify-between gap-4">
-          <h3 className="font-bold text-[24px] md:text-[28px] text-black">
-            {title}
-          </h3>
+  <div className="flex items-center justify-between gap-4">
+    <h3 className="
+      font-semibold 
+      text-[22px] md:text-[26px] 
+      text-[#2F4DA0] 
+      tracking-tight
+      transition
+    ">
+      {title}
+    </h3>
 
-          {/* Mobile CTA */}
-          <a
-            href="#"
-            onClick={handleClick}
-            className="lg:hidden text-[16px] md:text-[18px] text-[#ec4926] underline whitespace-nowrap"
-          >
-            View Case Study
-          </a>
-        </div>
-      </div>
+    {/* Single CTA */}
+    <a
+      href="#"
+      onClick={handleClick}
+      className="
+        inline-flex 
+        items-center justify-center
+        w-fit
+        bg-[#2F4DA0] 
+        hover:bg-[#243c80] 
+        text-white 
+        px-4 py-1.5 
+        text-sm 
+        font-medium
+        rounded-md 
+        transition
+      "
+    >
+      View
+    </a>
+  </div>
+</div>
     </div>
   );
 }

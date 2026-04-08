@@ -11,8 +11,8 @@ interface ParentingPodProps {
 
 export default function ParentingPod({ onNavigate }: ParentingPodProps) {
   return (
-    <div className="min-h-screen bg-[#fff6f2] flex flex-col overflow-x-hidden">
-      <Navigation isHomepage={false} isCaseStudy={true} onNavigate={onNavigate} />
+    <div className="min-h-screen bg-background flex flex-col overflow-x-hidden">
+      <Navigation isCaseStudy={true} onNavigate={onNavigate} />
 
       <main className="flex-1 w-full overflow-x-hidden">
         {/* Hero */}
@@ -22,7 +22,7 @@ export default function ParentingPod({ onNavigate }: ParentingPodProps) {
           subtitle="Podcast & meditation app for parents"
           images={[
             {
-              url: '/images/Parenting-Pod.png',
+              url: '/images/Pod-Hero.png',
               alt: 'Parenting Pod mobile app hero',
             },
           ]}
@@ -45,30 +45,22 @@ export default function ParentingPod({ onNavigate }: ParentingPodProps) {
         {/* Overview */}
         <TextSection heading="Project Overview">
           <p>
-            Parenting Pod is a conceptual mobile app designed to support the
-            mental health and wellbeing of parents with young children. It brings
-            together parenting podcasts, calming sleep sounds, and guided
-            meditations — alongside a dedicated children’s section — to support
-            rest, calm, and emotional wellbeing day and night.
+            Parenting Pod is a conceptual mobile app designed to support the mental health and wellbeing of parents with young children. The experience combines podcasts, sleep sounds, and guided meditations within a calm, audio-first interface designed for use in short, low-attention moments.
+
+An accessibility-first approach ensures the product remains usable, reassuring, and easy to navigate across different times of day.
           </p>
           <p>
-            Designed with an accessibility-first mindset, Parenting Pod creates a
-            calm, supportive experience for parents whenever they need it most.
+            Parenting Pod is a conceptual mobile app designed to support the mental health and wellbeing of parents with young children. The experience combines podcasts, sleep sounds, and guided meditations within a calm, audio-first interface designed for use in short, low-attention moments.
           </p>
         </TextSection>
 
         {/* Background */}
         <TextSection heading="Project Background">
           <p>
-            This project was developed as a conceptual sub-brand experience for
-            Nespresso, exploring how an established lifestyle brand could extend
-            into mental health and wellbeing.
+            An accessibility-first approach ensures the product remains usable, reassuring, and easy to navigate across different times of day.
           </p>
           <p>
-            Parents of young children often experience disrupted sleep, high
-            stress, and limited time for self-care. Parenting Pod explores how
-            audio-first digital experiences can support parents in short,
-            flexible moments throughout the day and night.
+            This project explores how a lifestyle brand could extend into digital wellbeing through a conceptual sub-brand for Nespresso.
           </p>
         </TextSection>
 
@@ -76,27 +68,30 @@ export default function ParentingPod({ onNavigate }: ParentingPodProps) {
         <TextSection heading="Problem & Solution">
           <h4 className="font-bold mb-3">Problem</h4>
           <p className="mb-6">
-            Parents face ongoing emotional strain, fatigue, and a lack of quiet
-            personal time. Existing wellbeing apps often focus on either adults
-            or children, making it difficult to quickly find appropriate
-            content — particularly during night-time use.
+            Parents often experience fatigue, stress, and limited personal time. Existing wellbeing apps are fragmented, separating adult and children’s content and making it difficult to quickly find relevant support — especially during night-time use.
           </p>
 
           <h4 className="font-bold mb-3">Solution</h4>
           <p>
-            Parenting Pod provides a calm, audio-first platform that supports
-            parents and children together. Content is clearly structured,
-            accessible with minimal effort, and designed to reduce cognitive
-            load during moments of stress or exhaustion.
+            Parents often experience fatigue, stress, and limited personal time. Existing wellbeing apps are fragmented, separating adult and children’s content and making it difficult to quickly find relevant support — especially during night-time use.
           </p>
         </TextSection>
-
+<TextSection heading="Approach">
+          <p>
+            The design process focused on understanding parent behaviours in low-energy, high-pressure contexts. Key journeys were mapped around night-time use, quick access, and hands-free interaction.</p>
+          <p>Wireframes were used to test navigation structure, content grouping, and hierarchy before developing high-fidelity UI.</p>
+          <p className="mt-4 font-medium">Design decisions prioritised:</p>
+          <ul className="list-disc list-inside ml-4">
+            <li>Low cognitive load</li>
+            <li>Minimal interaction steps</li>
+            <li>Clear, predictable navigation</li>
+            <li>Accessibility in low-light environments</li>
+          </ul>
+        </TextSection>
         {/* Core Experience */}
         <TextSection heading="Core Experience">
           <p>
-            The core experience prioritises simplicity, reassurance, and ease of
-            use. From the first interaction, parents are supported through calm
-            visual language and low-effort navigation.
+            The experience is designed to feel calm, supportive, and effortless. Users can quickly access relevant content through clear categorisation and simple navigation, with audio-led interactions reducing the need for prolonged screen use.
           </p>
         </TextSection>
 
@@ -125,7 +120,7 @@ export default function ParentingPod({ onNavigate }: ParentingPodProps) {
             {
               title: 'Dedicated Children Section',
               description:
-                'A separate space for children’s stories, sleep sounds, and calming meditations.',
+                'Separate space for children’s stories, sleep sounds, and calming content.',
             },
             {
               title: 'Adaptive Day & Night Mode',
@@ -165,15 +160,10 @@ export default function ParentingPod({ onNavigate }: ParentingPodProps) {
         {/* Design Evaluation & Iteration */}
         <TextSection heading="Design Evaluation & Iteration">
           <p>
-            Early design explorations focused on warmth and atmosphere, including
-            an initial night theme. Evaluation highlighted accessibility issues,
-            particularly around contrast and legibility in low-light
-            environments.
+            Early explorations focused on warmth and atmosphere but revealed issues with contrast and legibility in low-light environments.
           </p>
           <p>
-            The interface was refined using WCAG contrast guidelines, improving
-            hierarchy, colour usage, and interaction clarity while preserving a
-            calm, emotionally supportive tone.
+            The interface was refined using WCAG-informed improvements, increasing contrast, strengthening hierarchy, and improving clarity while maintaining a calm, emotionally supportive tone.
           </p>
         </TextSection>
 
@@ -196,23 +186,19 @@ export default function ParentingPod({ onNavigate }: ParentingPodProps) {
         {/* Branding */}
         <TextSection heading="Branding & Visual Identity">
           <p>
-            Parenting Pod was designed as a conceptual sub-brand of Nespresso,
-            extending associations with comfort, routine, and quiet moments.
+            Parenting Pod was designed as a conceptual sub-brand of Nespresso, extending its associations with comfort, routine, and quiet moments into a digital wellbeing experience.
           </p>
           <p>
-            Rounded typography, soft colour transitions, and gentle contrast
-            support readability while maintaining emotional warmth.
+            The visual identity uses rounded typography, soft colour transitions, and controlled contrast to create a calm, supportive tone. These decisions balance emotional warmth with accessibility, ensuring content remains clear and readable in both day and night contexts
           </p>
         </TextSection>
 
         {/* Outcome */}
         <TextSection heading="Outcome">
           <p>
-            Parenting Pod demonstrates how accessibility-led UX and clear content
-            separation can support mental wellbeing in everyday family life. By
-            treating accessibility as essential, the experience becomes calmer,
-            more inclusive, and easier to use when parents need it most.
+            The visual identity uses rounded typography, soft colour transitions, and controlled contrast to create a calm, supportive tone. These decisions balance emotional warmth with accessibility, ensuring content remains clear and readable in both day and night contexts
           </p>
+          <p>Parenting Pod demonstrates how accessibility-led UX and thoughtful content structure can support mental wellbeing in everyday family life. By reducing cognitive load, simplifying navigation, and prioritising clarity, the experience enables parents to engage with content quickly and with minimal effort.</p>
         </TextSection>
       </main>
 

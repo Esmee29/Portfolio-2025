@@ -11,7 +11,7 @@ export default function TextSection({ heading, children }: TextSectionProps) {
           {heading}
         </h2>
       )}
-      <div className="prose max-w-none [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:mt-4 [&_ul]:mb-6 [&_li]:font-['Inter:Regular',sans-serif] [&_li]:text-[16px] [&_li]:md:text-[18px] [&_li]:text-black [&_li]:leading-relaxed">
+      <div className="prose max-w-none [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_ul]:mt-4 [&_ul]:mb-6 [&_li]:text-[16px] [&_li]:md:text-[18px] [&_li]:text-text-secondary [&_li]:leading-relaxed">
         {children}
       </div>
     </div>

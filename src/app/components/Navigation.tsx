@@ -2,39 +2,31 @@ import { useState } from 'react';
 import { Menu, CircleX } from 'lucide-react';
 
 interface NavigationProps {
-  isHomepage?: boolean;
   isCaseStudy?: boolean;
   onNavigate?: (page: string) => void;
 }
 
-export default function Navigation({ isHomepage = true, isCaseStudy = false, onNavigate }: NavigationProps) {
+export default function Navigation({ isCaseStudy = false, onNavigate }: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navLinks = [];
-
-  // Add Projects link when not on homepage
-  if (!isHomepage) {
-    const projectsLabel = isCaseStudy ? 'all projects' : 'projects';
-    navLinks.push({ label: projectsLabel, href: 'projects' });
-  }
-
-  // Add About and Contact links
-  navLinks.push(
+  // Always show all links
+  const navLinks = [
+    { label: isCaseStudy ? 'all projects' : 'projects', href: 'projects' },
     { label: 'about', href: 'about' },
-    { label: 'contact', href: 'contact' }
-  );
+    { label: 'contact', href: 'contact' },
+  ];
 
   const handleClick = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
-    // Close mobile menu first
     setIsMobileMenuOpen(false);
-    
+
     if (!onNavigate) return;
 
-    // If clicking projects link, go to homepage and scroll to projects
     if (href === 'projects') {
+      // Always go home first
       onNavigate('home');
-      // Wait for navigation to complete, then scroll to projects
+
+      // Then scroll to projects
       setTimeout(() => {
         const projectsSection = document.getElementById('projects');
         if (projectsSection) {
@@ -42,34 +34,59 @@ export default function Navigation({ isHomepage = true, isCaseStudy = false, onN
         }
       }, 100);
     } else {
-      // Navigate to about or contact page
       onNavigate(href);
     }
   };
 
+  const handleLogoClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (onNavigate) {
+      onNavigate('home');
+    }
+  };
+
   return (
-    <nav className="w-full bg-white border-b border-gray-200">
-      {/* Desktop & Tablet Navigation */}
-      <div className="hidden md:flex items-center justify-between px-8 lg:px-12 py-6">
-        <a 
+    <nav className="w-full bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40">
+      
+      {/* Desktop & Tablet */}
+      <div className="hidden md:flex items-center justify-between px-8 lg:px-12 py-5">
+        
+        {/* Logo */}
+        <a
           href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            if (!isHomepage && onNavigate) {
-              onNavigate('home');
-            }
-          }}
-          className={`font-['Inter:Bold',sans-serif] font-bold text-[32px] lg:text-[36px] text-black transition-colors ${!isHomepage ? 'hover:text-[#ec4926] cursor-pointer' : 'cursor-default'}`}
+          onClick={handleLogoClick}
+          className="
+  font-semibold 
+  text-[28px] lg:text-[32px] 
+  tracking-tight
+  text-[#2F4DA0] 
+  hover:text-[#243c80]
+  hover:opacity-80 
+  transition
+"
         >
           esmee fulcher.
         </a>
-        <div className="flex items-center gap-12 lg:gap-16">
+
+        {/* Links */}
+        <div className="flex items-center gap-10 lg:gap-14">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={(e) => handleClick(e, link.href)}
-              className="font-['Inter:Regular',sans-serif] text-[18px] lg:text-[20px] text-black hover:text-[#ec4926] transition-colors"
+              className="
+                text-[18px] lg:text-[20px] 
+                text-text-secondary 
+                hover:text-[#2F4DA0] 
+                transition 
+                relative
+                after:absolute after:left-0 after:-bottom-1 
+                after:h-[2px] after:w-0 
+                after:bg-[#2F4DA0] 
+                after:transition-all
+                hover:after:w-full
+              "
             >
               {link.label}
             </a>
@@ -77,68 +94,65 @@ export default function Navigation({ isHomepage = true, isCaseStudy = false, onN
         </div>
       </div>
 
-      {/* Mobile Navigation */}
-      <div className="md:hidden flex items-center justify-between px-6 py-6">
-        <a 
+      {/* Mobile */}
+      <div className="md:hidden flex items-center justify-between px-6 py-5">
+        <a
           href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            if (!isHomepage && onNavigate) {
-              onNavigate('home');
-            }
-          }}
-          className={`font-['Inter:Bold',sans-serif] font-bold text-[32px] text-black transition-colors ${!isHomepage ? 'hover:text-[#ec4926] cursor-pointer' : 'cursor-default'}`}
+          onClick={handleLogoClick}
+          className="
+            font-semibold 
+            text-[28px] 
+            tracking-tight
+            text-[#2F4DA0] 
+            hover:text-[#2F4DA0] 
+            transition
+          "
         >
           esmee fulcher.
         </a>
+
         <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 text-black hover:text-[#ec4926] transition-colors"
-          aria-label="Toggle menu"
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="p-2 text-text-secondary hover:text-[#2F4DA0] transition"
+          aria-label="Open menu"
         >
-          <Menu size={32} strokeWidth={2.5} />
+          <Menu size={30} />
         </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 bg-white z-50">
-          <div className="flex items-center justify-between px-6 py-6 border-b border-gray-200">
-            <a 
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                setIsMobileMenuOpen(false);
-                if (!isHomepage && onNavigate) {
-                  onNavigate('home');
-                }
-              }}
-              className={`font-['Inter:Bold',sans-serif] font-bold text-[32px] text-black transition-colors ${!isHomepage ? 'hover:text-[#ec4926] cursor-pointer' : 'cursor-default'}`}
-            >
-              esmee fulcher.
-            </a>
-            <button
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2 text-black hover:text-[#ec4926] transition-colors"
-              aria-label="Close menu"
-            >
-              <CircleX size={32} />
-            </button>
-          </div>
-          <div className="flex flex-col gap-8 px-6 py-12">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleClick(e, link.href)}
-                className="font-['Inter:Regular',sans-serif] text-[28px] text-black hover:text-[#ec4926] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
+  <div className="md:hidden absolute top-full left-0 w-full z-50">
+    
+    {/* Panel */}
+    <div className="
+      bg-white 
+      border-b border-gray-200 
+      shadow-md
+      px-6 py-6
+      flex flex-col gap-6
+    ">
+      
+      {navLinks.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          onClick={(e) => handleClick(e, link.href)}
+          className="
+            text-[22px] 
+            font-medium
+            text-text-primary 
+            hover:text-[#2F4DA0] 
+            transition
+          "
+        >
+          {link.label}
+        </a>
+      ))}
+
+    </div>
+  </div>
+)}
     </nav>
   );
 }

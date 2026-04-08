@@ -35,7 +35,7 @@ const buildSrcSet = (image: ImageData) =>
     .join(', ');
 
 const BORDER =
-  'border-4 border-[#ec4926] rounded-xl bg-white overflow-hidden';
+  'border-4 border-[rgba(47,77,160,0.25)] rounded-xl bg-white overflow-hidden';
 
 /* portrait sizing rules */
 const getPortraitStyle = (orientation?: ImageData['orientation']) => {

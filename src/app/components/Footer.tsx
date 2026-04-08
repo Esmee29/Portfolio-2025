@@ -11,7 +11,7 @@ export default function Footer({ onNavigate, isCaseStudy = false, isHomepage = t
       onNavigate('home');
       // Wait for navigation to complete, then scroll to projects
       setTimeout(() => {
-        const projectsSection = document.getElementById('projects');
+        const projectsSection = document.getElementById('Projects');
         if (projectsSection) {
           projectsSection.scrollIntoView({ behavior: 'smooth' });
         }
@@ -34,56 +34,31 @@ export default function Footer({ onNavigate, isCaseStudy = false, isHomepage = t
   };
 
   // Determine projects label based on page context
-  const projectsLabel = isCaseStudy ? 'all projects' : 'Projects';
+  const projectsLabel = isCaseStudy ? 'All projects' : 'Projects';
 
   return (
-    <footer className="w-full bg-black text-white px-6 md:px-12 py-12 md:py-16 mt-24">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8">
-          <div>
-            <h3 className="font-['Inter:Bold',sans-serif] font-bold text-[24px] md:text-[32px] mb-4">
-              Get in Touch
-            </h3>
-            <a 
-                  href="mailto:esmeefulcherdesign@gmail.com?subject=Portfolio%20Enquiry%20%E2%80%94%20Esmee"
-                  className="text-[18px] md:text-[20px] text-[#ec4926] hover:underline transition-all"
-                >
-                  esmeefulcherdesign@gmail.com
-                </a>
-          </div>
-          
-          <div className="flex flex-col gap-3">
-            <a 
-              href="#about"
-              onClick={handleAboutClick}
-              className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] hover:text-[#ec4926] transition-colors"
-            >
-              About
-            </a>
-            <a 
-              href="#contact"
-              onClick={handleContactClick}
-              className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] hover:text-[#ec4926] transition-colors"
-            >
-              Contact
-            </a>
-            <a 
-              href="#projects"
-              onClick={handleProjectsClick}
-              className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] hover:text-[#ec4926] transition-colors"
-            >
-              {projectsLabel}
-            </a>
-          </div>
-        </div>
-        
-        <div className="mt-12 pt-8 border-t border-gray-700">
-          <p className="font-['Inter:Light',sans-serif] font-light text-[14px] text-gray-400">
-  © 2026 Esmee Fulcher. All rights reserved.
-</p>
+    <footer className="bg-[#2F4DA0] text-white px-6 py-12">
+  <div className="max-w-6xl mx-auto flex flex-col gap-8 lg:flex-row lg:justify-between lg:items-start">
+    
+    {/* Left side */}
+    <div className="flex flex-col gap-3">
+      <h2 className="text-lg font-semibold">Get in Touch</h2>
+      <p className="text-white/80">esmeefulcherdesign@gmail.com</p>
+    </div>
 
-        </div>
-      </div>
-    </footer>
+    {/* Right side */}
+    <div className="flex flex-col gap-2 lg:text-right">
+      <a className="text-white/80 hover:text-white transition">About</a>
+      <a className="text-white/80 hover:text-white transition">Contact</a>
+      <a className="text-white/80 hover:text-white transition">Projects</a>
+    </div>
+
+  </div>
+
+  {/* Bottom */}
+  <div className="max-w-6xl mx-auto mt-10 pt-6 border-t border-white/20 text-sm text-white/60">
+    © 2026 Esmee Fulcher. All rights reserved.
+  </div>
+</footer>
   );
 }

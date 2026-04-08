@@ -70,16 +70,16 @@ export default function App() {
 
   // Show homepage
   return (
-    <div className="min-h-screen bg-[#fff6f2] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <Header />
       
       {/* Navigation */}
-      <Navigation isHomepage={true} onNavigate={handleNavigate} />
+      <Navigation onNavigate={handleNavigate} />
       
       {/* Projects Section */}
       <main id="projects" className="flex-1 w-full max-w-4xl mx-auto px-6 md:px-12 py-12 md:py-16">
-        <h2 className="font-['Inter:Bold',sans-serif] font-bold text-[32px] md:text-[40px] lg:text-[48px] text-black mb-8 md:mb-12">
+        <h2 className="font-bold text-[32px] md:text-[40px] lg:text-[48px] text-text-primary mb-8 md:mb-12 tracking-tight">
           projects
         </h2>
         <div className="grid grid-cols-1 gap-12 md:gap-16 lg:gap-20">

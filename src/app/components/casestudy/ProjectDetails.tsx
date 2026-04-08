@@ -13,10 +13,10 @@ export default function ProjectDetails({ details }: ProjectDetailsProps) {
       <ul className="space-y-2">
         {details.map((detail, index) => (
           <li key={index} className="flex gap-2">
-            <span className="font-['Inter:Bold',sans-serif] font-bold text-[16px] md:text-[18px] text-black">
+            <span className="font-semibold text-[16px] md:text-[18px] text-text-primary">
               {detail.label}:
             </span>
-            <span className="font-['Inter:Regular',sans-serif] text-[16px] md:text-[18px] text-black">
+            <span className="text-[16px] md:text-[18px] text-text-secondary">
               {detail.value}
             </span>
           </li>

@@ -15,7 +15,7 @@ export const projects: Project[] = [
   {
     id: 1,
     title: "Supersonic",
-    subtitle: "Mobile ticketing & events app",
+    subtitle: "Designed a faster ticket access flow for high-pressure live events",
     imageUrl: "/images/Supersonic.png",
     heroImageUrl: "/images/Supersonic.png",
     caseStudyLink: "supersonic",
@@ -23,7 +23,7 @@ export const projects: Project[] = [
   {
     id: 2,
     title: "Parenting Pod",
-    subtitle: "Podcast & meditation app for parents",
+    subtitle: "Helping busy parents find relevant content in seconds",
     imageUrl: "/images/Parenting-Pod.png",
     heroImageUrl: "/images/Parenting-Pod.png",
     caseStudyLink: "parenting-pod",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     id: 3,
     title: "Arc & Ash",
-    subtitle: "Premium furniture e-commerce website",
+    subtitle: "Improved product discovery for high-end furniture shoppers",
     imageUrl: "/images/Arc-&-Ash.png",
     heroImageUrl: "/images/Arc-&-Ash.png",
     caseStudyLink: "arc-and-ash",

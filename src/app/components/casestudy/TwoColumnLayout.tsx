@@ -25,7 +25,7 @@ export default function TwoColumnLayout({
         <div className="prose max-w-none mb-8">
           {children}
         </div>
-        <div className="w-full max-w-md mx-auto h-[400px] md:h-[500px] lg:h-[600px] bg-gray-200 border-4 border-[#ec4926] rounded-lg overflow-hidden">
+        <div className="w-full max-w-md mx-auto h-[400px] md:h-[500px] lg:h-[600px] bg-gray-200 border-4 border-[rgba(47,77,160,0.25)] rounded-lg overflow-hidden">
           <img
             src={imageUrl}
             alt={alt}
@@ -40,7 +40,7 @@ export default function TwoColumnLayout({
         {imagePosition === 'left' ? (
           <>
             {/* Image on left */}
-            <div className="w-full max-w-md mx-auto h-[400px] md:h-[500px] lg:h-[600px] bg-gray-200 border-4 border-[#ec4926] rounded-lg overflow-hidden">
+            <div className="w-full max-w-md mx-auto h-[400px] md:h-[500px] lg:h-[600px] bg-gray-200 border-4 border-[rgba(47,77,160,0.25)] rounded-lg overflow-hidden">
               <img
                 src={imageUrl}
                 alt={alt}
@@ -74,7 +74,7 @@ export default function TwoColumnLayout({
               </div>
             </div>
             {/* Image on right */}
-            <div className="w-full max-w-md mx-auto h-[400px] md:h-[500px] lg:h-[600px] bg-gray-200 border-4 border-[#ec4926] rounded-lg overflow-hidden">
+            <div className="w-full max-w-md mx-auto h-[400px] md:h-[500px] lg:h-[600px] bg-gray-200 border-4 border-[rgba(47,77,160,0.25)] rounded-lg overflow-hidden">
               <img
                 src={imageUrl}
                 alt={alt}
